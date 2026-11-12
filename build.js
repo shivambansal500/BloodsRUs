@@ -418,6 +418,12 @@ function renderRouteHtml(baseHtml, route) {
   html = injectRouteState(html, route);
   html = pruneToRoute(html, route);
   html = injectAuthorSchema(html, route);
+  if (route.noindex) {
+    html = html.replace(
+      /<meta name="robots" content="[^"]*">/,
+      '<meta name="robots" content="noindex, follow">'
+    );
+  }
   return html;
 }
 
@@ -625,8 +631,11 @@ function buildVercelOutput(indexHtml) {
     const route = {
       src: globToRegex(r.source),
       headers: { Location: r.destination },
-      status: r.permanent === false ? 307 : 308,
+      status: r.statusCode || (r.permanent === false ? 307 : 308),
     };
+    // Host conditions (www / bloods-r-us.com -> bloodsrus.com) carry over as
+    // Build Output API "has" matchers.
+    if (Array.isArray(r.has) && r.has.length) route.has = r.has;
     routes.push(route);
   }
   // Header rules (continue:true so they layer onto later handling).

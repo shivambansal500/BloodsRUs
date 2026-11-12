@@ -339,7 +339,7 @@
               "label": "FOOTER_BRAND_SUB",
               "hint": "Short tagline under the logos in the footer.",
               "kind": "text",
-              "value": "Dr. Suparno Chakrabarti's Centre of Excellence for Blood Disorders. Pioneers of Haploidentical BMT.",
+              "value": "Dr. Suparno Chakrabarti's Centre of Excellence for Blood Disorders.",
               "order": 25
             },
             {
@@ -380,7 +380,7 @@
               "label": "HOME_HERO_SUBTITLE",
               "hint": "One-line introduction right below the headline.",
               "kind": "text",
-              "value": "Internationally acclaimed haematologists and BMT specialists offering world-class care. Pioneers of Haploidentical Bone Marrow Transplantation in India.",
+              "value": "Internationally acclaimed haematologists and BMT specialists offering world-class care.",
               "order": 46
             },
             {
@@ -566,14 +566,14 @@
               "label": "HOME_DIFF_CARD_1_TITLE",
               "hint": "First card title.",
               "kind": "text",
-              "value": "Pioneers of Haploidentical BMT",
+              "value": "Haploidentical BMT",
               "order": 67
             },
             {
               "label": "HOME_DIFF_CARD_1_BODY",
               "hint": "First card body text.",
               "kind": "text",
-              "value": "First in India to establish a comprehensive Haploidentical BMT programme with novel protocols. Over 250 Haploidentical transplants with unprecedented outcomes in most difficult and refractory blood cancers.",
+              "value": "A comprehensive Haploidentical BMT programme with novel protocols. Over 250 Haploidentical transplants in most difficult and refractory blood cancers.",
               "order": 68
             },
             {
@@ -601,7 +601,7 @@
               "label": "HOME_DIFF_CARD_3_BODY",
               "hint": "Third card body text.",
               "kind": "text",
-              "value": "125+ peer-reviewed publications. First in the world to identify novel GvHD prophylaxis protocol (Abatacept + PTCy), which is now globally acknowledged and standard of care. Every treatment protocol is backed by rigorous research.",
+              "value": "125+ peer-reviewed publications. Every treatment protocol is backed by rigorous research.",
               "order": 72
             },
             {
@@ -656,7 +656,7 @@
               "label": "HOME_CAT1_DESC",
               "hint": "First category card description.",
               "kind": "text",
-              "value": "Inherited conditions affecting haemoglobin and blood cells. BMT offers up to 90% cure rates.",
+              "value": "Inherited conditions affecting haemoglobin and blood cells.",
               "order": 79
             },
             {
@@ -687,7 +687,7 @@
               "label": "HOME_CAT2_DESC",
               "hint": "Second category card description.",
               "kind": "text",
-              "value": "Leukemias, lymphomas, and myelodysplastic syndromes. Over 75% long-term survival with our approach even in refractory diseases.",
+              "value": "Leukemias, lymphomas, and myelodysplastic syndromes.",
               "order": 83
             },
             {
@@ -715,7 +715,7 @@
               "label": "HOME_CAT3_DESC",
               "hint": "Third category card description.",
               "kind": "text",
-              "value": "When the bone marrow fails to produce healthy blood cells. BMT cures 70–90% of patients.",
+              "value": "When the bone marrow fails to produce healthy blood cells.",
               "order": 86
             },
             {
@@ -1208,7 +1208,7 @@
                   "label": "ABOUT_RESEARCH2_PARA_3",
                   "hint": "Paragraph 3.",
                   "kind": "text",
-                  "value": "We were the first in the world to point out that this approach for children was wrought with high risks of rejection and Graft Versus Host Disease (GVHD). Through years of diligent clinical research, we have now developed the most effective way of transplanting such children from a parent or a haploidentical donor. This discovery has changed the lives of many such children. Our organization has provided expertise and logistic support for such research activities over the last decade.",
+                  "value": "This approach for children was wrought with high risks of rejection and Graft Versus Host Disease (GVHD). Through years of diligent clinical research, we have now developed the most effective way of transplanting such children from a parent or a haploidentical donor. This discovery has changed the lives of many such children. Our organization has provided expertise and logistic support for such research activities over the last decade.",
                   "order": 148
                 }
               ]
@@ -1388,7 +1388,7 @@
               "label": "HUB_THAL_DESC",
               "hint": "Condition card description.",
               "kind": "text",
-              "value": "Inherited blood disorder with low haemoglobin. BMT offers up to 90% cure rate in eligible patients.",
+              "value": "Inherited blood disorder with low haemoglobin.",
               "order": 167
             },
             {
@@ -1595,7 +1595,7 @@
               "label": "HUB_AA_DESC",
               "hint": "Condition card description.",
               "kind": "text",
-              "value": "Bone marrow stops producing blood cells. BMT cures 90% of patients when done early.",
+              "value": "Bone marrow stops producing blood cells.",
               "order": 194
             },
             {
@@ -1658,7 +1658,7 @@
               "label": "HUB_PID_DESC",
               "hint": "Condition card description.",
               "kind": "text",
-              "value": "Nearly 100% cure rate with T cell depleted Haploidentical BMT in our experience.",
+              "value": "Treated with T cell depleted Haploidentical BMT.",
               "order": 203
             },
             {
@@ -3209,7 +3209,7 @@
                   "label": "AA_PED_FAQ4_A3",
                   "hint": "Paragraph.",
                   "kind": "text",
-                  "value": "BMT cures 90% of the patients with aplastic anemia if carried out early and from a matched family donor. BMT is the treatment of choice for young patients with a matched sibling donor.",
+                  "value": "BMT is the treatment of choice for young patients with a matched sibling donor.",
                   "order": 389
                 },
                 {
@@ -3374,7 +3374,7 @@
                   "label": "AA_AD_FAQ3_A3",
                   "hint": "Paragraph.",
                   "kind": "text",
-                  "value": "BMT cures 90% of the patients with aplastic anemia if carried out early and from a matched family donor. Other options like Haploidentical BMT or Unrelated donor BMT are also showing promising results.",
+                  "value": "Besides matched family donor BMT, Haploidentical BMT or Unrelated donor BMT are also showing promising results.",
                   "order": 408
                 }
               ]
@@ -7182,7 +7182,7 @@
                   "label": "MAL_CTA_SUBTITLE",
                   "hint": "CTA subtitle.",
                   "kind": "text",
-                  "value": "Our team has treated 250+ BMT patients with 75% long-term survival in high risk blood cancers.",
+                  "value": "Our team has treated 250+ BMT patients.",
                   "order": 842
                 },
                 {
@@ -8813,14 +8813,14 @@
                   "label": "PHYS_RESEARCH_OUT_P1",
                   "hint": "Paragraph 1.",
                   "kind": "text",
-                  "value": "Our team has published extensively on Haploidentical BMT, post-transplant viral infections, and immune reconstitution. We were the first in the world to identify novel GvHD prophylaxis protocol (Abatacept + PTCy), which is now globally acknowledged and standard of care. Every treatment protocol is backed by rigorous research.",
+                  "value": "Our team has published extensively on Haploidentical BMT, post-transplant viral infections, and immune reconstitution. Every treatment protocol is backed by rigorous research.",
                   "order": 1031
                 },
                 {
                   "label": "PHYS_RESEARCH_OUT_P2",
                   "hint": "Paragraph 2.",
                   "kind": "text",
-                  "value": "The only Indian centre with indigenous novel cellular therapies for refractory blood cancers.",
+                  "value": "Indigenous novel cellular therapies for refractory blood cancers.",
                   "order": 1032
                 },
                 {
@@ -10393,7 +10393,7 @@
               "label": "SEO_META_DESCRIPTION",
               "hint": "The description shown under the title in Google search results. Keep under ~160 characters for best display.",
               "kind": "text",
-              "value": "Bloods R Us — Dr. Suparno Chakrabarti's Centre of Excellence for Blood Disorders. Pioneers of Haploidentical BMT. 250+ procedures, 75% long-term survival. Action Cancer Hospital, New Delhi.",
+              "value": "Bloods R Us — Dr. Suparno Chakrabarti's Centre of Excellence for Blood Disorders. 250+ procedures. Action Cancer Hospital, New Delhi.",
               "order": 1205
             }
           ]
@@ -10433,7 +10433,7 @@
               "label": "SEO_OG_DESCRIPTION",
               "hint": "Description line shown in social share previews.",
               "kind": "text",
-              "value": "Internationally acclaimed haematologists and BMT specialists. Pioneers of Haploidentical Bone Marrow Transplantation in India. 250+ procedures, 75% long-term survival.",
+              "value": "Internationally acclaimed haematologists and BMT specialists. 250+ procedures.",
               "order": 1209
             },
             {
@@ -10460,7 +10460,7 @@
               "label": "SEO_TW_DESCRIPTION",
               "hint": "Description line in the Twitter / X card.",
               "kind": "text",
-              "value": "Internationally acclaimed haematologists and BMT specialists. Pioneers of Haploidentical BMT in India.",
+              "value": "Internationally acclaimed haematologists and BMT specialists.",
               "order": 1212
             }
           ]

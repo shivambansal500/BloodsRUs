@@ -54,7 +54,7 @@
     {
       path: "/about", hash: "about", pageId: "about",
       title: "About Dr. Suparno Chakrabarti & Our BMT Team | " + BRAND_SUFFIX,
-      description: "Meet the Bloods R Us team led by Dr. Suparno Chakrabarti — pioneers of haploidentical bone marrow transplantation, with credentials from PGIMER, Birmingham and the Royal College of Pathologists."
+      description: "Meet the Bloods R Us team led by Dr. Suparno Chakrabarti, with credentials from PGIMER, Birmingham and the Royal College of Pathologists."
     },
     {
       path: "/foundation", hash: "mcf", pageId: "mcf",
@@ -89,7 +89,7 @@
     {
       path: "/therapies/haploidentical-bmt", hash: "haploidentical-bmt", pageId: "haploidentical-bmt",
       title: "Haploidentical BMT (Abatacept & PTCy) | " + BRAND_SUFFIX,
-      description: "Pioneering half-matched (haploidentical) bone marrow transplantation using Abatacept and PTCy at Bloods R Us, New Delhi — making a donor available for almost every patient."
+      description: "Half-matched (haploidentical) bone marrow transplantation using Abatacept and PTCy at Bloods R Us, New Delhi — making a donor available for almost every patient."
     },
     {
       path: "/therapies/autologous-bmt", hash: "autologous-bmt", pageId: "autologous-bmt",
@@ -110,6 +110,14 @@
       path: "/for-doctors", hash: "physicians", pageId: "physicians",
       title: "For Doctors — Referrals & Our Physicians | " + BRAND_SUFFIX,
       description: "Referral information and physician profiles at Bloods R Us, New Delhi — partner with our bone marrow transplant and haemato-oncology team."
+    },
+    {
+      // Patient testimonials: reachable only by direct URL, noindex, out of
+      // nav and sitemap (NMC Guidelines on Ethical Advertising, 6 Oct 2026).
+      path: "/patient-stories", hash: "patient-stories", pageId: "patient-stories",
+      noindex: true,
+      title: "Patient Stories | " + BRAND_SUFFIX,
+      description: "Patient stories, Bloods R Us, New Delhi."
     },
     {
       path: "/contact", hash: "contact", pageId: "contact",
