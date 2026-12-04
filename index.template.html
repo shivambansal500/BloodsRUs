@@ -5929,7 +5929,7 @@
 
   <div class="section">
     <div class="container">
-      <div class="v2-row"><div class="v2-row__head"><h2>Start with a teleconsultation</h2></div><div class="v2-row__body"><p>Teleconsultation is available for patients who cannot travel yet. Call or WhatsApp <a href="https://wa.me/918287078906" target="_blank" rel="noopener noreferrer">+91-8287078906</a>, or use the <a href="/contact">contact form</a> to request one. Physicians can also arrange a physician-to-physician teleconsultation on complex cases and BMT suitability (see <a href="#physicians">For Doctors</a>).</p>
+      <div class="v2-row"><div class="v2-row__head"><h2>Start with a teleconsultation</h2></div><div class="v2-row__body"><p>Teleconsultation is available for patients who cannot travel yet. Call or WhatsApp <a href="https://wa.me/918287078906" target="_blank" rel="noopener noreferrer">+91-8287078906</a>, email <a href="mailto:poornamidamimmunocure@bloodsrus.com">poornamidamimmunocure@bloodsrus.com</a>, or use the <a href="/contact">contact form</a> to request one. Physicians can also arrange a physician-to-physician teleconsultation on complex cases and BMT suitability (see <a href="#physicians">For Doctors</a>).</p>
         <p><em>Telemedicine is not a substitute for in-person care. For serious medical conditions, please go to the nearest emergency room.</em></p></div></div>
 <div class="v2-row"><div class="v2-row__head"><h2>Conditions and treatments</h2></div><div class="v2-row__body"><p>We treat inherited blood disorders, bone marrow failure, blood cancers and immune disorders in children and adults. Read about <a href="#thalassemia">thalassemia</a>, <a href="#sickle-cell">sickle cell anemia</a>, <a href="#aplastic-anemia">aplastic anemia</a>, <a href="#aml-leukemia">AML</a> and <a href="#conditions">all conditions</a>, and about <a href="#haploidentical-bmt">haploidentical BMT</a> and <a href="#car-t">CAR-T cell therapy</a>.</p></div></div>
 <div class="v2-row"><div class="v2-row__head"><h2>If a transplant is advised: finding a donor</h2></div><div class="v2-row__body"><p>Brothers and sisters are tested first for a full match. If no full match is found, a half-matched (haploidentical) family member can be a donor. The <a href="#resources">Donor Guide</a> explains how donors are tested and what donating involves.</p></div></div>
@@ -6233,6 +6233,10 @@
 
           <div class="contact-form-glow">
           <form class="card" id="contact-form">
+            <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;">
+              <label for="contact-ref">Leave this field empty</label>
+              <input type="text" id="contact-ref" tabindex="-1" autocomplete="off">
+            </div>
             <div class="form-group">
               <label class="form-label" for="contact-name">{{CONTACT_FIELD_NAME_LABEL}}</label>
               <input type="text" id="contact-name" class="form-input" placeholder="{{CONTACT_FIELD_NAME_PLACEHOLDER}}" required>
@@ -6279,6 +6283,7 @@
               <span class="form-direct__label">Prefer to reach us directly?</span>
               <a href="https://wa.me/918287078906" target="_blank" rel="noopener noreferrer" class="form-direct__link">WhatsApp</a>
               <a href="tel:+918287078906" class="form-direct__link">Call</a>
+              <a href="mailto:poornamidamimmunocure@bloodsrus.com" class="form-direct__link">Email</a>
             </div>
             <div id="form-error" class="form-error-box" role="alert">
               <strong>We couldn't send your enquiry just now.</strong>
@@ -6286,6 +6291,7 @@
               <span class="form-error-box__links">
                 <a href="https://wa.me/918287078906" target="_blank" rel="noopener noreferrer">WhatsApp</a>
                 <a href="tel:+918287078906">+91-8287078906</a>
+                <a href="mailto:poornamidamimmunocure@bloodsrus.com">poornamidamimmunocure@bloodsrus.com</a>
               </span>
             </div>
             <div id="form-success" class="form-success">
@@ -6337,9 +6343,9 @@
             <span class="footer__social-tooltip">Call Us</span>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
           </a>
-          <a href="/contact" class="footer__social-link" aria-label="Contact page">
+          <a href="mailto:poornamidamimmunocure@bloodsrus.com" class="footer__social-link" aria-label="Email">
             <div class="social-fill"></div>
-            <span class="footer__social-tooltip">Contact</span>
+            <span class="footer__social-tooltip">Email</span>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
           </a>
         </div>
@@ -6412,6 +6418,6 @@
 </a>
 
 <script src="./routes.js?v=2"></script>
-<script src="./app.js?v=18"></script>
+<script src="./app.js?v=19"></script>
 </body>
 </html>
