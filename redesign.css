@@ -951,3 +951,13 @@ a.condition-card .condition-card__tag,
 #page-publications .v2 .container--default{max-width:var(--content-wide,1280px)}
 #page-publications .v2 .section-header{text-align:left;margin-inline:0}
 @media (max-width:900px){.v2-plate__logo{max-width:220px;margin-bottom:var(--space-4)}.v2 .team-card__photo{max-width:100%}}
+
+/* Light footer (4 Dec 2026) */
+footer.footer{background:#fff!important;color:#1f1c16!important;border-top:1px solid var(--color-divider)}
+footer.footer .footer__col-title{color:#8C0E23!important;font-size:.92rem!important;letter-spacing:.02em!important;text-transform:none!important;font-weight:700}
+footer.footer .footer__links a,footer.footer .footer__brand-sub,footer.footer .footer__hours-item,footer.footer .footer__hours-item strong,footer.footer .footer__phone,footer.footer .footer__address,footer.footer .footer__copy{color:#1f1c16!important;opacity:1!important}
+footer.footer .footer__links a,footer.footer .footer__hours-item,footer.footer .footer__brand-sub,footer.footer .footer__address{font-size:1rem!important}
+footer.footer .footer__copy{font-size:.9rem!important;color:#4a453c!important}
+footer.footer .footer__social-link{color:#1f1c16!important;border:1px solid var(--color-divider);background:#fff}
+footer.footer .footer__bottom{border-color:var(--color-divider)!important}
+.v2 .page-hero__sub em{font-style:normal}
