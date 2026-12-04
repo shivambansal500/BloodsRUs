@@ -24,7 +24,7 @@ const ROOT = __dirname;
 const TEMPLATE = path.join(ROOT, "index.template.html");
 const CONTENT = path.join(ROOT, "content.json");
 const MANIFEST = path.join(ROOT, "list_render_manifest.json");
-const { routes: ROUTE_TABLE, BASE: SITE_BASE } = require("./routes.js");
+const { routes: ROUTE_TABLE, BASE: SITE_BASE, byHash: ROUTE_BY_HASH } = require("./routes.js");
 // Static output goes to public/ so Vercel's zero-config build serves it as the
 // static output dir AND still scans the api/ directory for Serverless Functions.
 // (If the output dir were the repo root, api/contact.js would be served as a
@@ -425,6 +425,15 @@ function injectAuthorSchema(html, route) {
   return html.replace("</head>", payload + "\n</head>");
 }
 
+// Crawlers treat "#thalassemia" as the same page, so every link whose hash maps
+// to a route ships as that route's real path. Other anchors are left alone.
+function realLinks(html) {
+  return html.replace(/(<a\b[^>]*?\shref=")#([a-z0-9-]+)(")/g, (m, pre, hash, post) => {
+    const target = ROUTE_BY_HASH[hash];
+    return target ? pre + target.path + post : m;
+  });
+}
+
 function renderRouteHtml(baseHtml, route) {
   let html = baseHtml;
   html = absolutiseAssets(html);
@@ -442,6 +451,7 @@ function renderRouteHtml(baseHtml, route) {
   html = pruneToRoute(html, route);
   html = injectAuthorSchema(html, route);
   html = injectReviewByline(html, route);
+  html = realLinks(html);
   if (route.noindex) {
     html = html.replace(
       /<meta name="robots" content="[^"]*">/,
@@ -644,6 +654,9 @@ function buildVercelOutput(indexHtml) {
     ),
     "utf8"
   );
+
+  // The function needs its npm dependency (@vercel/blob) beside it.
+  copyRecursive(path.join(ROOT, "node_modules"), path.join(FUNC, "node_modules"));
 
   // config.json: version 3, plus headers/redirects mirrored from vercel.json.
   const vercelJson = JSON.parse(

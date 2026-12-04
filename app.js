@@ -176,6 +176,12 @@
     return null; // unknown hash (e.g. an in-page anchor) — leave URL as #hash
   }
 
+  // Links ship as real paths; map an href (path or legacy #hash) back to a hash.
+  function hashOfHref(href) {
+    if (href.charAt(0) === '#') return href.slice(1);
+    return href in pathToHash ? pathToHash[href] : null;
+  }
+
   function hashForPath(pathname) {
     let p = pathname || '/';
     if (p.length > 1) p = p.replace(/\/+$/, '') || '/';
@@ -274,7 +280,7 @@
     // Update nav active states
     document.querySelectorAll('[data-nav-link]').forEach(link => {
       link.classList.remove('active');
-      const linkHash = link.getAttribute('href').replace('#', '');
+      const linkHash = hashOfHref(link.getAttribute('href'));
       if (linkHash === hash || (hash === '' && linkHash === 'home')) {
         link.classList.add('active');
       }
@@ -403,7 +409,7 @@
     if (!bc) return;
     const name = conditionNames[hash] || 'Conditions';
     const category = conditionCategories[hash] || '';
-    let html = '<a href="#home">Home</a><span class="breadcrumb__sep">/</span><a href="#conditions">Conditions</a>';
+    let html = '<a href="/">Home</a><span class="breadcrumb__sep">/</span><a href="/conditions">Conditions</a>';
     if (category) {
       html += '<span class="breadcrumb__sep">/</span><span class="breadcrumb__category">' + category + '</span>';
     }
@@ -416,7 +422,7 @@
   // ============================================
   function updateConditionPills(hash) {
     document.querySelectorAll('.condition-pill').forEach(pill => {
-      const pillHash = pill.getAttribute('href').replace('#', '');
+      const pillHash = hashOfHref(pill.getAttribute('href'));
       pill.classList.toggle('active', pillHash === hash);
     });
     // Scroll active pill into view
@@ -694,7 +700,8 @@
         doctor: (document.getElementById('contact-doctor') || {}).value || '',
         message: (document.getElementById('contact-message') || {}).value || '',
         bru_ref: (document.getElementById('contact-ref') || {}).value || '',
-        elapsed: Date.now() - formShownAt
+        elapsed: Date.now() - formShownAt,
+        page: window.location.pathname
       };
 
       if (submitBtn) {
@@ -775,7 +782,7 @@
 
         if (results.length > 0) {
           searchResults.innerHTML = results.map(r =>
-            '<a class="search-result-item" href="' + r.href + '">' +
+            '<a class="search-result-item" href="' + (r.href.charAt(0) === '#' ? pathForHash(r.href.slice(1)) || r.href : r.href) + '">' +
             '<div class="search-result-item__title">' + highlightMatch(r.title, query) + '</div>' +
             '<div class="search-result-item__context">' + highlightMatch(r.context.substring(0, 80), query) + '...</div>' +
             '<div class="search-result-item__tag">' + r.section + '</div>' +

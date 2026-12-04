@@ -22,3 +22,8 @@ dist/
 # scan api/ for Serverless Functions instead of serving a prebuilt static site.
 index.html
 deliverables/
+
+# Dependencies
+node_modules/
+.env*
+.env*.local

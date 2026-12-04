@@ -10,6 +10,9 @@
 //
 // Recipients are fixed, as given by Dr Suparno by email on 4 Dec 2026.
 
+const crypto = require("node:crypto");
+const { put } = require("@vercel/blob");
+
 const TO_EMAIL = "poornamidamimmunocure@bloodsrus.com";
 const CC_EMAIL = "halfmatchtx@gmail.com";
 // Spam guard: a filled honeypot, or a form sent faster than a person can type,
@@ -20,6 +23,35 @@ const MIN_FILL_MS = 3000;
 // CONTACT_FROM env var once bloodsrus.com itself is verified in Resend.
 const FROM_EMAIL =
   process.env.CONTACT_FROM || "Bloods R Us Website <enquiries@futurise.studio>";
+
+// Every submission is kept in a private Blob store, so a mail failure cannot
+// lose one. The kind is in the file name so counts never need the contents.
+// A storage failure is logged (no personal data) and never blocks the email.
+async function saveEnquiry(kind, body, req) {
+  const field = (v) => (v == null ? "" : String(v)).trim().slice(0, 5000);
+  const at = new Date().toISOString();
+  const env = process.env.VERCEL_ENV || "development";
+  const record = {
+    kind,
+    at,
+    page: field(body.page) || field(req.headers.referer),
+    name: field(body.name),
+    email: field(body.email),
+    phone: field(body.phone),
+    topic: field(body.topic),
+    doctor: field(body.doctor),
+    message: field(body.message),
+  };
+  try {
+    await put(
+      `enquiries/${env}/${at.slice(0, 10)}/${at.replace(/[:.]/g, "-")}-${kind}-${crypto.randomUUID()}.json`,
+      JSON.stringify(record),
+      { access: "private", contentType: "application/json", abortSignal: AbortSignal.timeout(4000) }
+    );
+  } catch (err) {
+    console.error("contact: enquiry not saved", err && err.name, err && err.message);
+  }
+}
 
 function escapeHtml(s) {
   return String(s == null ? "" : s)
@@ -62,16 +94,6 @@ module.exports = async (req, res) => {
     return;
   }
 
-  const apiKey = process.env.RESEND_API_KEY;
-  if (!apiKey) {
-    res.status(503).json({
-      ok: false,
-      error:
-        "Email service is not configured yet. Please reach us directly via WhatsApp, phone, or email.",
-    });
-    return;
-  }
-
   let body;
   try {
     body = await readBody(req);
@@ -83,6 +105,7 @@ module.exports = async (req, res) => {
   const filledMs = Number(body.elapsed);
   if ((body.bru_ref || "").toString().trim() || !(filledMs >= MIN_FILL_MS)) {
     console.log("contact: dropped as bot", body.bru_ref ? "honeypot" : "too fast");
+    await saveEnquiry("dropped", body, req);
     res.status(200).json({ ok: true });
     return;
   }
@@ -96,6 +119,18 @@ module.exports = async (req, res) => {
 
   if (!name) {
     res.status(400).json({ ok: false, error: "Name is required." });
+    return;
+  }
+
+  await saveEnquiry("enquiry", body, req);
+
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) {
+    res.status(503).json({
+      ok: false,
+      error:
+        "Email service is not configured yet. Please reach us directly via WhatsApp, phone, or email.",
+    });
     return;
   }
 
