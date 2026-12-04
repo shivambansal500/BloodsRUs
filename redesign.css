@@ -962,3 +962,6 @@ footer.footer .footer__social-link{color:#1f1c16!important;border:1px solid var(
 footer.footer .footer__bottom{border-color:var(--color-divider)!important}
 .v2 .page-hero__sub em{font-style:normal}
 @media (min-width:1100px){footer.footer .footer__grid{grid-template-columns:1.5fr repeat(4,1fr)!important;align-items:start}}
+footer.footer .footer__grid{column-gap:48px!important}
+footer.footer .footer__logos{flex-wrap:wrap;row-gap:12px}
+footer.footer .footer__logos img{max-width:100%}
