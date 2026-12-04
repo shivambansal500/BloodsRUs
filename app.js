@@ -661,6 +661,7 @@
   // ============================================
   const contactForm = document.getElementById('contact-form');
   if (contactForm) {
+    const formShownAt = Date.now();
     contactForm.addEventListener('submit', async function(e) {
       e.preventDefault();
 
@@ -691,7 +692,9 @@
         phone: (document.getElementById('contact-phone') || {}).value || '',
         topic: (document.getElementById('contact-for') || {}).value || '',
         doctor: (document.getElementById('contact-doctor') || {}).value || '',
-        message: (document.getElementById('contact-message') || {}).value || ''
+        message: (document.getElementById('contact-message') || {}).value || '',
+        bru_ref: (document.getElementById('contact-ref') || {}).value || '',
+        elapsed: Date.now() - formShownAt
       };
 
       if (submitBtn) {

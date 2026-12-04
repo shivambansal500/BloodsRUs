@@ -8,10 +8,13 @@
 //   RESEND_API_KEY  — Resend API key. If absent, the function returns 503 so the
 //                     frontend can fall back to WhatsApp / phone / email.
 //
-// Recipients are fixed (4 Dec 2026): the doctors' own addresses.
+// Recipients are fixed, as given by Dr Suparno by email on 4 Dec 2026.
 
-const TO_EMAIL = "drsuparno.chakrabarti@actioncancerhospital.com";
-const CC_EMAIL = "agarwal.mahak@gmail.com";
+const TO_EMAIL = "poornamidamimmunocure@bloodsrus.com";
+const CC_EMAIL = "halfmatchtx@gmail.com";
+// Spam guard: a filled honeypot, or a form sent faster than a person can type,
+// is dropped with a normal "ok" so the bot learns nothing.
+const MIN_FILL_MS = 3000;
 // Resend requires a verified sender domain. `futurise.studio` is verified in the
 // Resend account (SPF/DKIM aligned → best deliverability). Overridable via the
 // CONTACT_FROM env var once bloodsrus.com itself is verified in Resend.
@@ -74,6 +77,13 @@ module.exports = async (req, res) => {
     body = await readBody(req);
   } catch {
     res.status(400).json({ ok: false, error: "Could not read submission." });
+    return;
+  }
+
+  const filledMs = Number(body.elapsed);
+  if ((body.bru_ref || "").toString().trim() || !(filledMs >= MIN_FILL_MS)) {
+    console.log("contact: dropped as bot", body.bru_ref ? "honeypot" : "too fast");
+    res.status(200).json({ ok: true });
     return;
   }
 
