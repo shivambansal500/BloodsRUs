@@ -8,9 +8,10 @@
 //   RESEND_API_KEY  — Resend API key. If absent, the function returns 503 so the
 //                     frontend can fall back to WhatsApp / phone / email.
 //
-// Recipient is fixed: bloodsrus@actioncancerhospital.com
+// Recipients are fixed (4 Dec 2026): the doctors' own addresses.
 
-const TO_EMAIL = "bloodsrus@actioncancerhospital.com";
+const TO_EMAIL = "drsuparno.chakrabarti@actioncancerhospital.com";
+const CC_EMAIL = "agarwal.mahak@gmail.com";
 // Resend requires a verified sender domain. `futurise.studio` is verified in the
 // Resend account (SPF/DKIM aligned → best deliverability). Overridable via the
 // CONTACT_FROM env var once bloodsrus.com itself is verified in Resend.
@@ -124,6 +125,7 @@ module.exports = async (req, res) => {
       body: JSON.stringify({
         from: FROM_EMAIL,
         to: [TO_EMAIL],
+        cc: [CC_EMAIL],
         reply_to: email || undefined,
         subject: `Website enquiry — ${name}${topic ? ` (${topic})` : ""}`,
         html,
