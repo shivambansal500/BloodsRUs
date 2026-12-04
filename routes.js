@@ -112,6 +112,31 @@
       description: "Referral information and physician profiles at Bloods R Us, New Delhi — partner with our bone marrow transplant and haemato-oncology team."
     },
     {
+      path: "/doctors", hash: "doctors", pageId: "doctors",
+      title: "Our Doctors: Dr. Suparno Chakrabarti & Dr. Mahak Agarwal | " + BRAND_SUFFIX,
+      description: "Profiles of Dr. Suparno Chakrabarti and Dr. Mahak Agarwal, haematologists and bone marrow transplant physicians at Bloods R Us, Action Cancer Hospital, New Delhi."
+    },
+    {
+      path: "/publications", hash: "publications", pageId: "publications",
+      title: "Publications: BMT & Haematology Research | " + BRAND_SUFFIX,
+      description: "Peer-reviewed publications by Dr. Suparno Chakrabarti and the Bloods R Us team on haploidentical BMT, GvHD prevention, NK cells and post-transplant infections, with journal links."
+    },
+    {
+      path: "/international-patients", hash: "international-patients", pageId: "international-patients",
+      title: "International Patients | " + BRAND_SUFFIX,
+      description: "Planning bone marrow transplantation or blood disorder treatment in New Delhi from outside India: teleconsultation, donor testing and preparing for your stay at Bloods R Us."
+    },
+    {
+      path: "/second-opinion", hash: "second-opinion", pageId: "second-opinion",
+      title: "Second Opinion for Bone Marrow Transplant | Bloods R Us",
+      description: "Told you may need a bone marrow transplant? What to bring, what to ask and how to request a second opinion at Bloods R Us, New Delhi."
+    },
+    {
+      path: "/visit", hash: "visit", pageId: "visit",
+      title: "Visit Bloods R Us | Paschim Vihar, New Delhi",
+      description: "Where to find Bloods R Us at Action Cancer Hospital, Paschim Vihar, New Delhi: address, clinic hours, what to bring and what to expect at a first visit."
+    },
+    {
       // Patient testimonials: reachable only by direct URL, noindex, out of
       // nav and sitemap (NMC Guidelines on Ethical Advertising, 6 Oct 2026).
       path: "/patient-stories", hash: "patient-stories", pageId: "patient-stories",

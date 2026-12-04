@@ -366,10 +366,33 @@ var DR_MAHAK = {
 };
 
 // Routes whose content is clinical and therefore carries author attribution.
+// Review dates are fixed values from the doctors' sign-off, never the build date
+// (L-2163). Site pages: Dr Mahak's yes, 14 Nov 2026. Five new pages: Dr Suparno's
+// approval to post, 3 Dec 2026.
+var SITE_REVIEWED = "2026-11-14";
+var NEW_PAGES_REVIEWED = "2026-12-03";
+var NEW_PAGES = { doctors: true, publications: true, "international-patients": true, "second-opinion": true, visit: true };
+
+function injectReviewByline(html, route) {
+  if (!NEW_PAGES[route.pageId]) return html;
+  var byline =
+    '<p class="review-byline">Medically reviewed by ' +
+    '<a href="/doctors#dr-suparno-chakrabarti">Dr. Suparno Chakrabarti</a>, MD, FRCPath' +
+    ' &middot; Last reviewed <time datetime="' + NEW_PAGES_REVIEWED + '">3 December 2026</time></p>';
+  // Only the active page survives pruning, so match its own hero.
+  var at = html.indexOf('id="page-' + route.pageId + '"');
+  var m = /<p class="page-hero__sub">[\s\S]*?<\/p>/.exec(html.slice(at));
+  if (at < 0 || !m) return html;
+  var end = at + m.index + m[0].length;
+  return html.slice(0, end) + "\n      " + byline + html.slice(end);
+}
+
 var CLINICAL_PAGES = {
   bmt: true, conditions: true, "car-t": true, "cellular-therapy": true,
   "gene-therapy": true, "haploidentical-bmt": true, "autologous-bmt": true,
-  "immune-system": true, resources: true, physicians: true
+  "immune-system": true, resources: true, physicians: true,
+  doctors: true, publications: true, "international-patients": true,
+  "second-opinion": true, visit: true
 };
 
 function injectAuthorSchema(html, route) {
@@ -387,7 +410,7 @@ function injectAuthorSchema(html, route) {
     publisher: { "@id": "https://bloodsrus.com/#organization" },
     author: [DR_SUPARNO, DR_MAHAK],
     reviewedBy: DR_SUPARNO,
-    lastReviewed: new Date().toISOString().slice(0, 10),
+    lastReviewed: NEW_PAGES[route.pageId] ? NEW_PAGES_REVIEWED : SITE_REVIEWED,
     medicalAudience: [{ "@type": "MedicalAudience", audienceType: "Patient" }],
     about: route.condition
       ? { "@type": "MedicalCondition", name: route.h1 }
@@ -418,6 +441,7 @@ function renderRouteHtml(baseHtml, route) {
   html = injectRouteState(html, route);
   html = pruneToRoute(html, route);
   html = injectAuthorSchema(html, route);
+  html = injectReviewByline(html, route);
   if (route.noindex) {
     html = html.replace(
       /<meta name="robots" content="[^"]*">/,
