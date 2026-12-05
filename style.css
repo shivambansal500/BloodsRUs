@@ -1869,7 +1869,7 @@ h1 em, h2 em, h3 em, h4 em, h5 em, h6 em,
 }
 
 .footer__logo-mcf {
-  height: 60px;
+  height: 72px;
   width: auto;
   object-fit: contain;
   border-left: 1px solid rgba(255,255,255,0.2);
@@ -1879,7 +1879,7 @@ h1 em, h2 em, h3 em, h4 em, h5 em, h6 em,
 @media (max-width: 480px) {
   .footer__logos { gap: var(--space-3); flex-wrap: wrap; }
   .footer__logo-img { height: 44px; }
-  .footer__logo-mcf { height: 42px; padding-left: var(--space-3); }
+  .footer__logo-mcf { height: 72px; padding-left: var(--space-3); }
 }
 
 .footer__brand-name {

@@ -13,7 +13,7 @@
 const crypto = require("node:crypto");
 const { put } = require("@vercel/blob");
 
-const TO_EMAIL = "poornamidamimmunocure@bloodsrus.com";
+const { TO_EMAIL } = require("../lib/recipients");
 const CC_EMAIL = "halfmatchtx@gmail.com";
 // Spam guard: a filled honeypot, or a form sent faster than a person can type,
 // is dropped with a normal "ok" so the bot learns nothing.

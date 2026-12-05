@@ -672,8 +672,8 @@ a.condition-card .condition-card__tag,
 
 /* --- brand lockup: primary mark leads, Foundation is subordinate --- */
 .nav .nav__logo { display: flex; align-items: center; gap: var(--space-3); flex: 0 0 auto; }
-.nav .nav__logo-img  { height: 34px; width: auto; display: block; }
-.nav .nav__logo-mcf  { height: 24px; width: auto; display: block; opacity: .9; padding-left: 0; }
+.nav .nav__logo-img  { height: 38px; width: auto; display: block; }
+.nav .nav__logo-mcf  { height: 48px; width: auto; display: block; opacity: .9; padding-left: 0; }
 .nav .nav__logo-divider {
   display: block; width: 1px; height: 24px;
   background: var(--color-border); flex: 0 0 auto;
@@ -848,3 +848,24 @@ a.condition-card .condition-card__tag,
 /* Medical reviewer byline under page heroes (E-E-A-T, Nov 2026) */
 .review-byline{margin-top:var(--space-4);font-size:var(--text-xs);letter-spacing:.01em;opacity:.85}
 .review-byline a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+
+@media (max-width: 768px) {
+  .nav .nav__logo-img { height: 38px; }
+  .nav .nav__logo-mcf { height: 52px; }
+}
+@media (max-width: 379px) {
+  .nav .nav__inner { padding-inline: 12px; gap: 8px; }
+  .nav .nav__logo { gap: 8px; }
+  .nav .nav__logo-img { height: 34px; }
+  .nav .nav__logo-mcf { height: 47px; }
+}
+@media (min-width: 1366px) and (max-width: 1500px) {
+  .nav .nav__inner { gap: 10px; padding-inline: 20px; }
+  .nav .nav__links { gap: 2px; }
+  .nav .nav__link { padding-inline: 5px; }
+}
+
+/* Foundation artwork has dark grey lettering: on the dark footer it needs a light plate to be read. The artwork itself is untouched. */
+.footer .footer__logos .footer__logo-mcf {
+  height: 88px; width: auto; background: #fff; padding: 8px 10px; border: 0; border-radius: 6px; opacity: 1; filter: none;
+}

@@ -638,13 +638,15 @@ function buildVercelOutput(indexHtml) {
   }
 
   // Serverless function: copy handler source + a .vc-config.json describing it.
-  fs.copyFileSync(path.join(ROOT, "api", "contact.js"), path.join(FUNC, "contact.js"));
+  fs.mkdirSync(path.join(FUNC, "api"), { recursive: true });
+  fs.copyFileSync(path.join(ROOT, "api", "contact.js"), path.join(FUNC, "api", "contact.js"));
+  copyRecursive(path.join(ROOT, "lib"), path.join(FUNC, "lib"));
   fs.writeFileSync(
     path.join(FUNC, ".vc-config.json"),
     JSON.stringify(
       {
         runtime: "nodejs22.x",
-        handler: "contact.js",
+        handler: "api/contact.js",
         launcherType: "Nodejs",
         shouldAddHelpers: true,
         maxDuration: 10,
@@ -657,6 +659,16 @@ function buildVercelOutput(indexHtml) {
 
   // The function needs its npm dependency (@vercel/blob) beside it.
   copyRecursive(path.join(ROOT, "node_modules"), path.join(FUNC, "node_modules"));
+
+  // Package the read-only health endpoint with the shared recipient constant.
+  const healthFunc = path.join(path.dirname(FUNC), "mail-health.func");
+  fs.mkdirSync(path.join(healthFunc, "api"), { recursive: true });
+  fs.copyFileSync(path.join(ROOT, "api", "mail-health.js"), path.join(healthFunc, "api", "mail-health.js"));
+  copyRecursive(path.join(ROOT, "lib"), path.join(healthFunc, "lib"));
+  fs.writeFileSync(path.join(healthFunc, ".vc-config.json"), JSON.stringify({
+    runtime: "nodejs22.x", handler: "api/mail-health.js", launcherType: "Nodejs",
+    shouldAddHelpers: true, maxDuration: 30
+  }, null, 2), "utf8");
 
   // config.json: version 3, plus headers/redirects mirrored from vercel.json.
   const vercelJson = JSON.parse(
