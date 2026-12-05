@@ -392,7 +392,7 @@
                 "Successfully done more than 250 Haploidentical BMT",
                 "75% long-term survival in high risk blood cancers",
                 "Innovative immunotherapies to cure blood cancers",
-                "More than 90 peer-reviewed publications",
+                "More than 125 peer-reviewed publications",
                 "The only Indian centre with international standing"
               ],
               "order": 47
@@ -449,7 +449,7 @@
               "label": "HOME_STAT_3_NUMBER",
               "hint": "Big number.",
               "kind": "text",
-              "value": "90+",
+              "value": "125+",
               "order": 54
             },
             {
@@ -601,7 +601,7 @@
               "label": "HOME_DIFF_CARD_3_BODY",
               "hint": "Third card body text.",
               "kind": "text",
-              "value": "90+ peer-reviewed publications. Every treatment protocol is backed by rigorous research.",
+              "value": "125+ peer-reviewed publications. Every treatment protocol is backed by rigorous research.",
               "order": 72
             },
             {
@@ -8806,7 +8806,7 @@
                   "label": "PHYS_RESEARCH_OUT_TITLE",
                   "hint": "Card heading with numbers.",
                   "kind": "text",
-                  "value": "90+ Peer-Reviewed Publications &middot; 4,700+ Citations",
+                  "value": "125+ Peer-Reviewed Publications &middot; 4,700+ Citations",
                   "order": 1030
                 },
                 {
@@ -9050,7 +9050,7 @@
                   "label": "PHYS_PUB_FOOTER",
                   "hint": "Footer line under the publications list (with inline links).",
                   "kind": "text",
-                  "value": "Showing 10 of 90+ publications. View the complete list on ResearchGate or search PubMed.",
+                  "value": "Showing 10 of 125+ publications. View the complete list on ResearchGate or search PubMed.",
                   "order": 1057
                 }
               ]

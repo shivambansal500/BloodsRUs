@@ -256,7 +256,7 @@ add_bullets([
     "Successfully done more than 250 Haploidentical BMT",
     "75% long-term survival in high risk blood cancers",
     "Innovative immunotherapies to cure blood cancers",
-    "More than 90 peer-reviewed publications",
+    "More than 125 peer-reviewed publications",
     "The only Indian centre with international standing",
 ])
 
@@ -268,7 +268,7 @@ add_block("HOME_STAT_1_NUMBER", "Big number.", "250+")
 add_block("HOME_STAT_1_LABEL", "Label under the number.", "Haploidentical BMTs")
 add_block("HOME_STAT_2_NUMBER", "Big number.", "75%")
 add_block("HOME_STAT_2_LABEL", "Label under the number.", "Long-term Survival")
-add_block("HOME_STAT_3_NUMBER", "Big number.", "90+")
+add_block("HOME_STAT_3_NUMBER", "Big number.", "125+")
 add_block("HOME_STAT_3_LABEL", "Label under the number.", "Peer-reviewed Publications")
 add_block("HOME_STAT_4_NUMBER", "Text instead of a number.", "Only")
 add_block("HOME_STAT_4_LABEL", "Label under the Only.", "Indian Centre with International Standing")
@@ -310,7 +310,7 @@ add_block("HOME_DIFF_CARD_2_BODY", "Second card body text.",
 
 add_block("HOME_DIFF_CARD_3_TITLE", "Third card title.", "Research-Driven Care")
 add_block("HOME_DIFF_CARD_3_BODY", "Third card body text.",
-    "90+ peer-reviewed publications. First in the world to identify specific risks in Haploidentical BMT. Every treatment protocol is backed by rigorous research.")
+    "125+ peer-reviewed publications. First in the world to identify specific risks in Haploidentical BMT. Every treatment protocol is backed by rigorous research.")
 
 add_block("HOME_DIFF_CARD_4_TITLE", "Fourth card title.", "Integrated Multidisciplinary Team")
 add_block("HOME_DIFF_CARD_4_BODY", "Fourth card body text.",
@@ -2780,7 +2780,7 @@ add_block("PHYS_RESEARCH_BODY", "Body text with an inline link ('Meet our full t
 
 add_h3("Research Output Card")
 add_block("PHYS_RESEARCH_OUT_OVERLINE", "Small label at top of the highlighted card.", "Research Output")
-add_block("PHYS_RESEARCH_OUT_TITLE", "Card heading with numbers.", "90+ Peer-Reviewed Publications · 4,700+ Citations")
+add_block("PHYS_RESEARCH_OUT_TITLE", "Card heading with numbers.", "125+ Peer-Reviewed Publications · 4,700+ Citations")
 add_block("PHYS_RESEARCH_OUT_P1", "Paragraph 1.",
     "Our team has published extensively on Haploidentical BMT, post-transplant viral infections, and immune reconstitution. We were the first in the world to identify specific risks in Haploidentical BMT for children and have developed the most effective approach for transplanting children from a parent or haploidentical donor.")
 add_block("PHYS_RESEARCH_OUT_P2", "Paragraph 2.",
@@ -2853,7 +2853,7 @@ add_block("PHYS_PUB10_CITATION", "Journal · year · authors line.",
     "Bone Marrow Transplantation · 2003 · Chakrabarti S, Osman H, Collingham K, et al.")
 
 add_block("PHYS_PUB_FOOTER", "Footer line under the publications list (with inline links).",
-    "Showing 10 of 90+ publications. View the complete list on ResearchGate or search PubMed.")
+    "Showing 10 of 125+ publications. View the complete list on ResearchGate or search PubMed.")
 
 add_h2("Refer a Patient — Section Header")
 add_block("PHYS_REFER_PATIENT_OVERLINE", "Small label above the section title.", "Get Started")
