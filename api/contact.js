@@ -15,14 +15,15 @@ const { put } = require("@vercel/blob");
 
 const { TO_EMAIL } = require("../lib/recipients");
 const CC_EMAIL = "halfmatchtx@gmail.com";
+// Futurise copy on mail sent from this account (house rule).
+const STUDIO_CC = "shivam@futurise.co.in";
 // Spam guard: a filled honeypot, or a form sent faster than a person can type,
 // is dropped with a normal "ok" so the bot learns nothing.
 const MIN_FILL_MS = 3000;
-// Resend requires a verified sender domain. `futurise.studio` is verified in the
-// Resend account (SPF/DKIM aligned → best deliverability). Overridable via the
-// CONTACT_FROM env var once bloodsrus.com itself is verified in Resend.
+// Resend requires a verified sender domain: bloodsrus.com (its SPF/DKIM records
+// were added 5 Dec 2026). Overridable via the CONTACT_FROM env var.
 const FROM_EMAIL =
-  process.env.CONTACT_FROM || "Bloods R Us Website <enquiries@futurise.studio>";
+  process.env.CONTACT_FROM || "Bloods R Us Website <enquiries@bloodsrus.com>";
 
 // Every submission is kept in a private Blob store, so a mail failure cannot
 // lose one. The kind is in the file name so counts never need the contents.
@@ -170,7 +171,7 @@ module.exports = async (req, res) => {
       body: JSON.stringify({
         from: FROM_EMAIL,
         to: [TO_EMAIL],
-        cc: [CC_EMAIL],
+        cc: [CC_EMAIL, STUDIO_CC],
         reply_to: email || undefined,
         subject: `Website enquiry — ${name}${topic ? ` (${topic})` : ""}`,
         html,

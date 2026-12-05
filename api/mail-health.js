@@ -8,7 +8,9 @@ module.exports = async function handler(req, res) {
     res.setHeader("Allow", "GET");
     return res.status(405).json({ ok: false, reason: "method-not-allowed" });
   }
-  if (!process.env.RESEND_API_KEY) return res.status(503).json({ ok: false, reason: "no-key" });
+  // The contact form key can only send; delivery status needs its own key that can read.
+  const key = process.env.RESEND_READ_KEY || process.env.RESEND_API_KEY;
+  if (!key) return res.status(503).json({ ok: false, reason: "no-key" });
   const counts = { bounced: 0, suppressed: 0, failed: 0, complained: 0, delayed: 0 };
   const cutoff = Date.now() - 7 * 86400000;
   let after = null;
@@ -16,7 +18,7 @@ module.exports = async function handler(req, res) {
     for (let page = 0; page < 20; page++) {
       if (page) await new Promise(resolve => setTimeout(resolve, 600));
       const url = "https://api.resend.com/emails?limit=100" + (after ? "&after=" + encodeURIComponent(after) : "");
-      const response = await fetch(url, { headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}` } });
+      const response = await fetch(url, { headers: { Authorization: `Bearer ${key}` } });
       if (response.status === 401 || response.status === 403) return res.status(502).json({ ok: false, reason: "key-cannot-read" });
       if (!response.ok) throw new Error();
       const result = await response.json();
