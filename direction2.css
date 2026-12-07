@@ -1,5 +1,5 @@
 /* Direction 2, "Clear sans, strong colour", chosen by the doctors on 7 Dec 2026, with the green changed to navy.
-   Loaded last; applies to every page. Navy on white 12.9:1, white on navy 12.9:1. */
+   Loaded last; applies to every page. Navy replaces the green only; backgrounds stay white or very light. Navy on white 13:1. */
 :root,:root[data-theme="light"],:root[data-theme="dark"],[data-theme="dark"]{
   --navy:#12305F; --navy-deep:#0B2145; --navy-tint:#E9EEF6; --navy-line:#C5D0E3;
   --font-display:'Alegreya Sans',-apple-system,'Segoe UI',sans-serif; --font-body:var(--font-display); --font-mono:var(--font-display);
@@ -22,17 +22,15 @@ h1 em,h2 em,h3 em,.page-hero__title em,.hero__title em,.v2 em,footer em{font-sty
 .btn{border-radius:0!important;text-transform:none!important;letter-spacing:0!important}
 img.team-card__photo,.team-card__photo,.team-card__photo img,.v2-people img{border-radius:0!important}
 
-/* Home hero and every inner-page hero: one solid navy band, white type. */
-.hero,.page-hero:not(.v2-hero){background:var(--navy)!important;color:#fff!important;border:0!important}
+/* Home hero and every inner-page hero stay light (Shivam 7 Dec: navy only where there was green). */
+.hero,.page-hero:not(.v2-hero){background:#fff!important;border:0!important;border-bottom:6px solid var(--navy)!important}
 .hero::before,.hero::after,.page-hero:not(.v2-hero)::before,.page-hero:not(.v2-hero)::after{display:none!important}
-.hero h1,.hero p,.hero li,.hero .hero__overline,.hero__portrait figcaption,.page-hero:not(.v2-hero) h1,.page-hero:not(.v2-hero) p,.page-hero:not(.v2-hero) .page-hero__overline,.page-hero:not(.v2-hero) .review-byline,.page-hero:not(.v2-hero) a:not(.btn){color:#fff!important;opacity:1}
-.hero__points li{border-color:rgba(255,255,255,.25)!important}
-.hero__points li::before{background:#fff!important}
-.hero__portrait-seam{display:none!important}
-.hero .btn:not(.btn--primary){color:#fff!important;border-color:#fff!important;background:transparent!important}
-.hero .btn--primary{background:#fff!important;border-color:#fff!important;color:var(--navy)!important}
-.stats,.stats-bar,.stats-band,[class*="stats"]{--color-text:#fff}
-.stats-bar,.stats-band,.stats{background:var(--navy-deep)!important}
+.page-hero:not(.v2-hero) h1,.hero h1{color:var(--navy)!important}
+.page-hero:not(.v2-hero) .page-hero__overline,.hero__overline{color:#8C0E23!important}
+.hero__portrait-seam{background:var(--navy)!important}
+.hero__points li:nth-child(even)::before{background:var(--navy)!important}
+.stats-bar,.stats-band,.stats{background:var(--navy-tint)!important}
+.stats-bar *{color:var(--navy)!important;-webkit-text-fill-color:var(--navy)!important}
 
 /* Sections are separated by a strong navy rule; cards use the same rule, no two-colour seams. */
 .condition-card::before,.condition-card:nth-child(even)::before,.team-card::before,.team-card:nth-child(even)::before{background:var(--navy)!important}
@@ -48,9 +46,11 @@ img.team-card__photo,.team-card__photo,.team-card__photo img,.v2-people img{bord
 .v2-plate__logo{width:360px!important;max-width:100%!important;margin:0!important}
 .v2-plate__place,.v2-plate__hours{margin:0!important;padding:0!important;border:0!important;font:500 1.1rem/1.5 var(--font-display)!important;color:var(--color-text)!important}
 .v2-plate .v2-actions{display:none!important}
-.v2-hero__text{background:var(--navy);color:#fff;padding:3.5rem max(1.25rem,calc((100vw - 1200px)/2)) 3.25rem;min-width:0}
-.v2 .v2-hero__text .page-hero__title{font-size:clamp(2.4rem,1rem + 4.6vw,4.6rem)!important;line-height:1.04!important;color:#fff!important;max-width:none!important}
-.v2 .v2-hero__text :is(.page-hero__sub,.overline,.page-hero__overline,.review-byline,a){color:#fff!important;opacity:1;font-style:normal!important}
+.v2-hero__text{background:var(--color-surface-2);color:var(--color-text);border-top:6px solid var(--navy);padding:3.5rem max(1.25rem,calc((100vw - 1200px)/2)) 3.25rem;min-width:0}
+.v2 .v2-hero__text .page-hero__title{font-size:clamp(2.4rem,1rem + 4.6vw,4.6rem)!important;line-height:1.04!important;color:var(--navy)!important;max-width:none!important}
+.v2 .v2-hero__text :is(.page-hero__sub,.review-byline){color:var(--color-text)!important;opacity:1;font-style:normal!important}
+.v2 .v2-hero__text :is(.overline,.page-hero__overline){color:#8C0E23!important}
+.v2 .v2-hero__text a{color:var(--navy)!important}
 .v2 .page-hero__sub{font-size:clamp(1.2rem,1rem + .7vw,1.6rem)!important;line-height:1.45!important;max-width:62ch!important}
 .v2 > .section{background:#fff!important;border:0!important;padding-top:1rem!important}
 .v2 > .section>.container{max-width:1200px!important}
@@ -80,12 +80,12 @@ img.team-card__photo,.team-card__photo,.team-card__photo img,.v2-people img{bord
   .v2-hero__text{padding:2rem 1.25rem}
 }
 
-.hero .hero__title em,.page-hero .page-hero__title em,.v2 .page-hero__title em{color:#fff!important;font-weight:inherit!important;font-style:normal!important}
+.hero .hero__title em,.page-hero .page-hero__title em,.v2 .page-hero__title em{font-weight:inherit!important;font-style:normal!important}
 h1 em,h2 em{font-weight:inherit!important}
-.hero .btn.btn--accent{background:#fff!important;border-color:#fff!important;color:var(--navy)!important}
+.hero .btn.btn--accent{background:var(--navy)!important;border-color:var(--navy)!important;color:#fff!important}
 .overline,.page-hero__overline,.hero__overline{display:block!important}
 @media (max-width:900px){ .v2 .v2-hero{padding-top:1rem!important} }
-html body .hero.hero h1.hero__title em,html body #page-home .hero__title em{color:#fff!important;-webkit-text-fill-color:#fff!important;background:none!important}
+html body .hero h1.hero__title em{color:#8C0E23!important;-webkit-text-fill-color:#8C0E23!important;background:none!important}
 
 /* Plain white pages: the old 40px grid is gone. */
 body::before{display:none!important}
