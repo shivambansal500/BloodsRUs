@@ -40,6 +40,7 @@ const STATIC_ASSETS = [
   "routes.js",
   "style.css",
   "redesign.css",
+  "direction2.css",
   "base.css",
   "robots.txt",
   "sitemap.xml",
