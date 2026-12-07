@@ -86,3 +86,37 @@ h1 em,h2 em{font-weight:inherit!important}
 .overline,.page-hero__overline,.hero__overline{display:block!important}
 @media (max-width:900px){ .v2 .v2-hero{padding-top:1rem!important} }
 html body .hero.hero h1.hero__title em,html body #page-home .hero__title em{color:#fff!important;-webkit-text-fill-color:#fff!important;background:none!important}
+
+/* Plain white pages: the old 40px grid is gone. */
+body::before{display:none!important}
+
+/* Breadcrumb */
+.breadcrumb,.breadcrumb a,.breadcrumb span{font-family:var(--font-display)!important;text-transform:none!important;letter-spacing:0!important;font-size:.95rem!important}
+.breadcrumb a{color:var(--navy)!important}
+.breadcrumb [aria-current],.breadcrumb > span:last-child{color:var(--color-text)!important;font-weight:700}
+.breadcrumb__sep{color:var(--color-text-faint)!important}
+
+/* Condition tabs and chips */
+.condition-tab.active,.conditions-nav__item.active,.condition-pill.active,[class*="condition"][class*="tab"].active,[class*="condition"][class*="nav"] .active{background:var(--navy)!important;border-color:var(--navy)!important;color:#fff!important}
+
+/* Footer */
+footer.footer{background:#fff!important;color:var(--color-text)!important;border-top:6px solid var(--navy)!important}
+footer.footer .footer__col-title{color:var(--navy)!important}
+footer.footer :is(.footer__links a,.footer__brand-sub,.footer__hours-item,.footer__hours-item strong,.footer__address,.footer__phone,.footer__phone a,p,li,span,address){color:var(--color-text)!important}
+footer.footer .footer__links a:hover{color:var(--navy)!important;text-decoration:underline}
+footer.footer .footer__copy,footer.footer .footer__copy *{color:var(--color-text-muted)!important}
+footer.footer .footer__social-link{color:var(--navy)!important;border-color:var(--navy-line)!important}
+
+/* Forms */
+.contact-form-glow,form.contact-form,.form-card,.contact-form-wrapper{border:0!important;border-top:6px solid var(--navy)!important;box-shadow:none!important;background:var(--color-surface-2)!important}
+input,select,textarea{border-radius:0!important;border-color:var(--navy-line)!important;font-family:var(--font-display)!important;background-color:#fff}
+input:focus,select:focus,textarea:focus{border-color:var(--navy)!important;outline:2px solid var(--navy)!important;outline-offset:1px;box-shadow:none!important}
+input[type=checkbox],input[type=radio]{accent-color:var(--navy)}
+form button[type=submit],form .btn[type=submit]{background:var(--navy)!important;border-color:var(--navy)!important;color:#fff!important}
+
+/* Phones: the address and hours strip sits below the page heading, not above it. */
+@media (max-width:900px){
+  .v2 .v2-hero{padding-top:0!important}
+  .v2 .v2-plate{order:2!important;border-bottom:1px solid var(--navy-line)!important;background:var(--color-surface-2)!important}
+}
+footer.footer .footer__col-title{opacity:1!important}
